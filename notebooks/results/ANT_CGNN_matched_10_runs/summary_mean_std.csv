@@ -1,0 +1,5 @@
+,accuracy,accuracy,balanced_accuracy,balanced_accuracy,macro_f1,macro_f1,macro_precision,macro_precision,macro_recall,macro_recall,fraud_precision,fraud_precision,fraud_recall,fraud_recall,fraud_f1,fraud_f1,roc_auc,roc_auc,pr_auc,pr_auc,training_seconds,training_seconds
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+method,,,,,,,,,,,,,,,,,,,,,,
+ANT_CGNN,0.9589,0.00397,0.71196,0.02578,0.73668,0.0184,0.77469,0.03185,0.71196,0.02578,0.57598,0.06438,0.44007,0.05518,0.49479,0.03581,0.87211,0.01389,0.50965,0.03422,126.61052,74.67973
+CGNN,0.96171,0.00312,0.71132,0.02254,0.74506,0.02014,0.79685,0.02717,0.71132,0.02254,0.62044,0.05393,0.43564,0.046,0.51005,0.03903,0.85876,0.05183,0.51534,0.05466,121.83702,69.03513
