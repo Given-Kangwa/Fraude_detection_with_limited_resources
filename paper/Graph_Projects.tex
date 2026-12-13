@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+
+% Adapted from the user's Graph_Projects.tex article skeleton.
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{authblk}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\graphicspath{{figures/}}
+
+\title{When Do Adaptive Trust Weights Help?\\
+\large A Controlled Comparison of CGNN and ANT-CGNN on Three Fraud Graphs}
+\author{Authors to be added}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Graph fraud detectors must aggregate neighborhood evidence even when labels are scarce and connected nodes may have different classes. We compare a Context-aware Graph Neural Network (CGNN) implementation with an ANT-CGNN variant that adds a learned centre--neighbor trust multiplier to attention messages. We evaluate both models on T-Finance, YelpChi, and the labeled portion of Elliptic using ten matched random seeds and a common low-label protocol. For each method and seed, the validation set selects a macro-F1 threshold; the held-out test split is used for final metrics. ANT-CGNN increases mean macro-F1 on YelpChi from 0.477 to 0.502 and improves all six reported mean metrics there. On T-Finance, macro-F1 is slightly lower (0.745 vs. 0.737), while ROC-AUC is higher (0.859 vs. 0.872). On Elliptic, macro-F1 is similar (0.534 vs. 0.528), with substantial across-seed variability in positive-class recall for both models. Paired tests show nominal differences for YelpChi ROC-AUC and PR-AUC, but the set of comparisons is exploratory and uncorrected for multiplicity. The evidence therefore supports a dataset-dependent effect of the added trust gate, not a general performance advantage. These experiments are implementation-controlled and do not constitute a full reproduction of the original CGNN benchmark protocol.
+\end{abstract}
+
+\noindent\textbf{Keywords:} graph fraud detection; limited labels; message passing; adaptive trust; YelpChi; T-Finance; Elliptic
+
+\section{Introduction}
+Fraud and abuse are often organized through relationships among accounts, transactions, or reviews. Graph neural networks can combine node attributes with information from connected entities, but neighborhood aggregation can also transmit misleading evidence. In fraud graphs, legitimate and fraudulent entities may be linked, and fraudsters may imitate normal behavior. These properties make a single unweighted neighborhood summary a potentially noisy signal.
+
+CGNN addresses limited supervision by decomposing node representations into normal and abnormal semantic subspaces, applying denoising attention to neighbor messages, and regularizing perturbed representations of unlabeled nodes \cite{li2025cgnn}. This study evaluates a controlled extension, called ANT-CGNN in the experiment code, that adds a learned pairwise trust score to scale each neighbor message. The question is whether this additional edge-level gate improves test performance under the same training and sampling protocol.
+
+We compare the two implementations on T-Finance, YelpChi, and Elliptic. The results are deliberately reported as within-dataset comparisons. The datasets differ in graph type, class semantics, feature construction, and positive-class prevalence, so their absolute scores should not be interpreted as directly comparable. Our contributions are: (1) a reproducible, matched-seed comparison of CGNN and its trust-weighted variant on three graphs; (2) reporting of mean and sample standard deviation for six test metrics, alongside paired tests; and (3) a transparent account of implementation constraints and dataset-specific limitations.
+
+\section{Related work}
+Graph-based fraud detection has explored relation-aware learning and methods that reduce the effect of camouflage or noisy neighbors. CARE-GNN, for example, studies camouflage-aware neighbor selection for fraud detection \cite{dou2020care}. CGNN instead emphasizes feature decomposition and denoising attention in an extremely low-label setting \cite{li2025cgnn}. The present work does not introduce a new CGNN formulation; it compares the provided CGNN implementation with an implementation-level extension that scales messages by learned pairwise trust.
+
+The three evaluation graphs represent different application settings. YelpChi is a review-fraud benchmark with review attributes and multiple behavioral relations \cite{mukherjee2013yelp,dou2020care}. T-Finance is an account transaction graph with expert-annotated anomalous accounts \cite{tang2022bwg}. Elliptic is a temporal Bitcoin transaction graph containing licit, illicit, and unknown transactions \cite{weber2019elliptic}. We use established dataset names and sources but make no claim that our split and training budget reproduce the best-performing reported protocol for any benchmark.
+
+\section{Methods}
+\subsection{Shared CGNN computation}
+Let $v_i$ be a center node and $\mathcal{N}(i)$ its sampled incoming neighbors. The implementation first maps node features to a hidden representation and separates it into normal and abnormal channels, denoted $h_j^0$ and $h_j^1$. A learned attention score is normalized across the neighbors of each destination node to obtain $\alpha_{ij}$. The denoised message from neighbor $j$ is
+\begin{equation}
+ m_{ij}=\alpha_{ij}h_j^0+(1-\alpha_{ij})h_j^1.
+\end{equation}
+Messages are summed at their destination, scaled by the square root of the sampled in-degree, added to the center representation, and passed through a learned update projection. A node classifier produces the final logits. This is a compact description of the implementation used in our runner; it should not be read as a replacement for all details of the original CGNN method \cite{li2025cgnn}.
+
+The shared training objective combines class-weighted cross-entropy on labeled seed nodes, a contrastive category-semantic decomposition term, and consistency loss on normal/abnormal subspace feature perturbations:
+\begin{equation}
+ \mathcal{L}=\mathcal{L}_{CE}+\lambda\mathcal{L}_{CSD}+\beta\mathcal{L}_{CL},
+ \qquad \lambda=\beta=1.0.
+\end{equation}
+Perturbed branches are used for the training consistency objective; reported test metrics are computed from the unperturbed classifier output.
+
+\subsection{Adaptive neighbor trust variant}
+ANT-CGNN adds a scalar trust score for each sampled directed center--neighbor pair. In the implementation, the pair is formed from the destination (center) representation and source (neighbor) representation:
+\begin{equation}
+ T_{ij}=\sigma\!\left(\operatorname{MLP}([h_i\Vert h_j])\right), \quad T_{ij}\in(0,1),
+ \qquad m'_{ij}=T_{ij}m_{ij}.
+\end{equation}
+The trust-weighted message replaces $m_{ij}$ before aggregation. The same trust values also scale the two perturbed message branches before the consistency computation. The implementation uses a two-layer MLP with a ReLU hidden layer and sigmoid output. The CGNN control bypasses this gate and aggregates $m_{ij}$ directly. No trust scores were persisted in the experiment outputs, so Figure~\ref{fig:trust} illustrates the operation symbolically and does not report inferred weights.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.97\linewidth]{paper_fig1_model_map.pdf}
+ \caption{Implementation-level map of the shared computation and the experimental intervention. The layout is newly drawn for this manuscript. The trust gate is the only architectural difference between the two compared runners; the lower ribbon summarizes training losses, including the unlabeled perturbation consistency path.}
+ \label{fig:model}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.94\linewidth]{paper_fig2_trust_attenuation.pdf}
+ \caption{Symbolic illustration of message attenuation by pairwise trust. Arrow lengths are conceptual, not measured trust values. The experiments did not save trust-score outputs.}
+ \label{fig:trust}
+\end{figure}
+
+\section{Experimental design}
+\subsection{Datasets and preprocessing}
+Table~\ref{tab:data} summarizes the benchmark graphs using the published graph statistics and the actual Elliptic preprocessing summary saved by the runner. For YelpChi and T-Finance, the quoted node, edge, and feature counts describe the commonly reported benchmark versions; the experiments load the local benchmark graph files. In the Elliptic run, unknown transactions are excluded, only the first 93 local numeric features are used, and retained edges between labeled transactions are represented in both directions. The resulting modeled graph contains 46,564 nodes, 73,248 directed edges, 93 features, 42,019 licit transactions, and 4,545 illicit transactions. Elliptic's positive class is illicit, whereas the other two tasks use fraud/anomaly as the positive class.
+
+\begin{table}[t]
+\centering
+\caption{Dataset context and model input. Counts for YelpChi and T-Finance are benchmark-level published statistics; Elliptic counts are the exact processed graph recorded by the experiment.}
+\label{tab:data}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Dataset & Nodes & Edges & Features & Positive class & Positive labels used for training \\
+\midrule
+T-Finance & 39,357 & 21,222,543 & 10 & Fraud/anomaly & 1 \\
+YelpChi & 45,954 & 3,846,979 & 32 & Filtered/spam review & 1 \\
+Elliptic & 46,564 & 73,248$^*$ & 93 & Illicit transaction & 1 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^*$Edges retained between labeled transactions and stored in both directions.}
+\end{tabular}
+\end{table}
+
+\subsection{Split, label budget, and optimization}
+All experiments use a stratified 10\%/30\%/60\% train/validation/test split with split seed 27. The training seed pool is restricted further to one positive node and a proportional number of negative nodes: 21 negative nodes for T-Finance, six for YelpChi, and nine for Elliptic. The remaining training nodes are unlabeled and used for consistency training. We run ten matched seeds (27--36) for each method on the same fixed split. A seed controls initialization and stochastic sampling/perturbation; test nodes are thus reused across these ten runs rather than representing ten independent test sets.
+
+Each run trains for five epochs with Adam, learning rate 0.01, weight decay $10^{-4}$, hidden dimension 64, batch size 16, and up to ten sampled incoming neighbors per seed node. The loss coefficients for the contrastive and consistency terms are both 1.0. The experiments ran on CPU. Threshold selection maximizes macro-F1 on validation probabilities within each run; the selected threshold is then applied to test predictions. ROC-AUC and PR-AUC are computed from test scores and do not depend on this threshold.
+
+\subsection{Metrics and statistical comparison}
+We report macro-F1, positive-class precision and recall, ROC-AUC, PR-AUC (average precision), and balanced accuracy. Each result is the mean and sample standard deviation over ten matched seeds. For paired inference, we use a two-sided paired $t$-test on per-seed method differences. These $p$-values are unadjusted: the comparison covers multiple metrics and datasets, so inferential results are exploratory and no claim of a definitive difference is based on nominal significance alone.
+
+\section{Results}
+\subsection{Test metrics}
+Table~\ref{tab:results} reports every metric available in the saved summary files. The trust-weighted variant has higher means for all six metrics on YelpChi. Its macro-F1 rises by 0.0252 and its fraud recall by 0.0966, while precision also rises but has large run-to-run variability. On T-Finance, ANT-CGNN has a higher mean ROC-AUC and slightly higher balanced accuracy and recall, but lower macro-F1, PR-AUC, and fraud precision. On Elliptic, the ROC-AUC means are nearly identical; CGNN has slightly higher macro-F1, PR-AUC, balanced accuracy, precision, and recall. The standard deviations for Elliptic recall are large relative to their means, signaling unstable thresholded detection in this low-label setup.
+
+\begin{table}[H]
+\centering
+\caption{Held-out test performance, mean $\pm$ sample SD over ten matched runs. Higher is better for all metrics.}
+\label{tab:results}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Method & Macro-F1 & Precision & Recall & ROC-AUC & PR-AUC & Bal. Acc. \\
+\midrule
+\multirow{2}{*}{T-Finance} & CGNN & .745 $\pm$ .020 & .620 $\pm$ .054 & .436 $\pm$ .046 & .859 $\pm$ .052 & .515 $\pm$ .055 & .711 $\pm$ .023 \\
+ & ANT-CGNN & .737 $\pm$ .018 & .576 $\pm$ .064 & .440 $\pm$ .055 & .872 $\pm$ .014 & .510 $\pm$ .034 & .712 $\pm$ .026 \\
+\addlinespace
+\multirow{2}{*}{YelpChi} & CGNN & .477 $\pm$ .021 & .114 $\pm$ .050 & .045 $\pm$ .065 & .504 $\pm$ .012 & .146 $\pm$ .003 & .502 $\pm$ .005 \\
+ & ANT-CGNN & .502 $\pm$ .026 & .210 $\pm$ .168 & .141 $\pm$ .097 & .531 $\pm$ .031 & .159 $\pm$ .016 & .513 $\pm$ .014 \\
+\addlinespace
+\multirow{2}{*}{Elliptic} & CGNN & .534 $\pm$ .059 & .261 $\pm$ .135 & .264 $\pm$ .224 & .563 $\pm$ .078 & .137 $\pm$ .037 & .564 $\pm$ .061 \\
+ & ANT-CGNN & .528 $\pm$ .022 & .215 $\pm$ .080 & .236 $\pm$ .274 & .564 $\pm$ .084 & .133 $\pm$ .042 & .563 $\pm$ .076 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paired comparisons}
+The paired tests for macro-F1 do not show a nominal difference on T-Finance ($p=0.189$), YelpChi ($p=0.096$), or Elliptic ($p=0.773$). On YelpChi, nominal paired differences favor ANT-CGNN for ROC-AUC ($p=0.032$) and PR-AUC ($p=0.039$). The YelpChi recall test is close to, but does not cross, the conventional 0.05 threshold ($p=0.058$). Neither metric-level testing nor the observed mean-score wins establish broad superiority: all reported tests are unadjusted and were computed from only ten matched runs. The full paired-test output is retained with the experiment results.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.99\linewidth]{results_4_error_bars.png}
+ \caption{Mean and sample standard deviation across seeds for all six metrics. Whiskers can extend below zero because they show mean $\pm$ SD, not confidence intervals.}
+ \label{fig:variability}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.98\linewidth]{results_7_roc_curves.png}
+ \caption{ROC curves reconstructed from the saved held-out test probabilities. Lines show the mean interpolated curve and shaded bands show $\pm$ one across-seed standard deviation.}
+ \label{fig:roc}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.98\linewidth]{results_8_precision_recall_curves.png}
+ \caption{Precision--recall curves from saved test probabilities; dashed horizontal lines indicate positive-class prevalence. Elliptic's positive class is illicit.}
+ \label{fig:pr}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.83\linewidth]{results_9_confusion_matrices.png}
+ \caption{Row-normalized confusion matrices using each run's validation-selected threshold, pooled over ten test runs. Counts repeat test nodes across seeds. The plot uses generic class labels: for Elliptic, ``Normal'' means licit and ``Fraud'' means illicit.}
+ \label{fig:confusion}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.98\linewidth]{results_10_training_objective.png}
+ \caption{Logged training objective by epoch, mean $\pm$ SD over seeds. Validation loss was not recorded.}
+ \label{fig:loss}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+The observed effect of the trust gate depends on the dataset and metric. YelpChi shows the most consistent descriptive improvement: ANT-CGNN's mean is higher on each of the six metrics, and its score-based ranking measures (ROC-AUC and PR-AUC) have nominal paired $p$-values below 0.05. Those findings are not conclusive after accounting for the number of comparisons. T-Finance results are mixed, and Elliptic results are nearly tied on AUC while thresholded metrics vary substantially between seeds. Therefore, a single aggregate statement that trust weighting improves fraud detection is not supported by these experiments.
+
+The results also illustrate why reporting only a threshold-free measure would be incomplete. YelpChi's mean PR-AUC improvement accompanies a recall increase, but the ANT-CGNN fraud precision standard deviation is high (.168). Elliptic's mean recall is around .24--.26 with SD above .22 for both models. The selected threshold is sensitive to the validation set and the limited number of labeled examples. Operational settings should examine the precision--recall trade-off, class prevalence, and review capacity rather than rely on a single point estimate.
+
+\section{Limitations}
+This work has several constraints. First, the comparison is an implementation-controlled study adapted from the supplied project notebooks, not an independent audit of the original CGNN code or a reproduction of the complete AAAI benchmark. The five-epoch budget and fixed hyperparameters are intentionally modest and not separately tuned for every dataset. Second, each dataset uses one fixed train/validation/test partition; the ten seeds measure stochastic training variability on that partition, not split-to-split uncertainty. Third, extreme label scarcity (one positive label per training split) makes results sensitive to which seed example is selected. Fourth, the current Elliptic evaluation uses a stratified random split over labeled transactions rather than a strictly chronological holdout, and the graph retains labeled-to-labeled relations; it therefore does not establish future-period generalization. Fifth, trust-score tensors were not saved, so the study cannot analyze calibration or correlate learned trust with edge properties. Finally, paired tests use only ten runs and are not corrected for multiple comparisons.
+
+\section{Conclusion}
+We compared CGNN with a trust-weighted variant on T-Finance, YelpChi, and Elliptic under a shared sparse-label, matched-seed protocol. ANT-CGNN had higher mean metrics across YelpChi, but the T-Finance and Elliptic comparisons were mixed or near-tied. The available evidence suggests that adaptive message trust may help in some graph settings, but does not establish a dataset-independent advantage. Broader conclusions require independently sampled partitions, more seeds, targeted hyperparameter selection, time-respecting evaluation for Elliptic, and persisted trust outputs.
+
+\section*{Code availability}
+Experiment runners, per-seed predictions, metrics, and figure scripts are organized in the accompanying project repository. The manuscript's diagrams are newly drawn; its performance charts use saved experiment outputs. Reproduction commands and paths are documented in the manuscript and repository READMEs.
+
+\section*{Data availability}
+The study uses YelpChi, T-Finance, and Elliptic graph benchmark data. Dataset-specific preprocessing notes and provenance are included with the experiment folders. Raw downloaded data are not embedded in this manuscript package.
+
+\section*{Author note}
+The author line is intentionally left as a placeholder because author names and affiliations were not supplied. Confirm authorship, affiliations, and target venue formatting before submission.
+
+\begin{thebibliography}{99}
+
+\bibitem{li2025cgnn}
+P. Li, H. Yu, and X. Luo. Context-aware graph neural network for graph-based fraud detection with extremely limited labels. In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 39(11):12112--12120, 2025. doi:10.1609/AAAI.V39I11.33319.
+
+\bibitem{dou2020care}
+Y. Dou, Z. Liu, L. Sun, Y. Deng, H. Peng, and P. S. Yu. Enhancing graph neural network-based fraud detectors against camouflaged fraudsters. In \emph{Proceedings of the 29th ACM International Conference on Information and Knowledge Management}, 2020. arXiv:2008.08692.
+
+\bibitem{mukherjee2013yelp}
+A. Mukherjee, A. Kumar, B. Liu, J. Wang, M. Hsu, M. Castellanos, and R. Ghosh. What Yelp fake review filter might be doing? In \emph{Proceedings of the Seventh International AAAI Conference on Weblogs and Social Media}, 2013.
+
+\bibitem{tang2022bwg}
+J. Tang, J. Li, Z. Gao, and J. Li. Rethinking graph neural networks for anomaly detection. In \emph{Proceedings of the 39th International Conference on Machine Learning}, Proceedings of Machine Learning Research, 162:21076--21089, 2022.
+
+\bibitem{weber2019elliptic}
+M. Weber, G. Domeniconi, J. Chen, D. K. I. Weidele, C. Bellei, T. Robinson, and C. E. Leiserson. Anti-money laundering in Bitcoin: Experimenting with graph convolutional networks for financial forensics. In \emph{KDD Workshop on Anomaly Detection in Finance}, 2019. arXiv:1908.02591.
+
+\end{thebibliography}
+\end{document}

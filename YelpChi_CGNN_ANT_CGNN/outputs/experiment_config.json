@@ -1,0 +1,30 @@
+{
+  "experiment": "Matched repeated-run comparison of original CGNN and ANT-CGNN",
+  "dataset": "YelpChi",
+  "label_setting": "1 labelled fraud + 6 labelled normal",
+  "runs": 10,
+  "seeds": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "epochs": 5,
+  "batch_size": 16,
+  "fanout": 10,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay": 0.0001,
+  "loss": "class-weighted CE + 1.0*CSD contrastive loss + 1.0*consistency loss",
+  "threshold_selection": "Macro-F1 maximization on validation probabilities only",
+  "test_usage": "Final test evaluation only after validation threshold selection",
+  "split": "Stratified 10% train, 30% validation, 60% test; fixed split seed 27",
+  "device": "cpu",
+  "important_note": "This is an implementation-controlled comparison based on the supplied notebooks. It is not automatically a paper-faithful reproduction. Inspect the method equations and report deviations before publication."
+}

@@ -1,0 +1,11 @@
+{
+  "source": "PyTorch Geometric EllipticBitcoinDataset mirror",
+  "nodes": 46564,
+  "edges": 73248,
+  "features": 93,
+  "licit": 42019,
+  "illicit": 4545,
+  "unknown_excluded": 157205,
+  "feature_columns": "first 93 local numeric features; timestep and aggregated 72 excluded",
+  "split": "stratified random 10/30/60, seed 27"
+}

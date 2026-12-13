@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="785.99952pt" height="317.99952pt" viewBox="0 0 785.99952 317.99952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T16:14:39.143294</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 317.99952 
+L 785.99952 317.99952 
+L 785.99952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 312.332537 123.242483 
+L 299.706363 130.663805 
+L 299.706363 125.097814 
+L 172.041716 125.097814 
+L 172.041716 121.387153 
+L 299.706363 121.387153 
+L 299.706363 115.821162 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #bcc6cc; stroke: #bcc6cc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 518.560046 123.242483 
+L 504.530963 131.675803 
+L 504.530963 125.603813 
+L 389.492489 125.603813 
+L 389.492489 120.881154 
+L 504.530963 120.881154 
+L 504.530963 114.809163 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #2e8b83; stroke: #2e8b83; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 312.332537 192.73304 
+L 299.706363 200.154362 
+L 299.706363 194.58837 
+L 172.041716 194.58837 
+L 172.041716 190.87771 
+L 299.706363 190.87771 
+L 299.706363 185.311718 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #bcc6cc; stroke: #bcc6cc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 458.234992 192.73304 
+L 444.20591 201.16636 
+L 444.20591 195.09437 
+L 389.492489 195.09437 
+L 389.492489 190.37171 
+L 444.20591 190.37171 
+L 444.20591 184.29972 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #315a78; stroke: #315a78; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 312.332537 262.223597 
+L 299.706363 269.644918 
+L 299.706363 264.078927 
+L 172.041716 264.078927 
+L 172.041716 260.368266 
+L 299.706363 260.368266 
+L 299.706363 254.802275 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #bcc6cc; stroke: #bcc6cc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 486.293157 262.223597 
+L 472.264074 270.656917 
+L 472.264074 264.584926 
+L 389.492489 264.584926 
+L 389.492489 259.862267 
+L 472.264074 259.862267 
+L 472.264074 253.790277 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #d59b35; stroke: #d59b35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 626.583978 255.476941 
+L 743.726815 255.476941 
+Q 752.144264 255.476941 752.144264 247.380954 
+L 752.144264 116.495827 
+Q 752.144264 108.39984 743.726815 108.39984 
+L 626.583978 108.39984 
+Q 618.166529 108.39984 618.166529 116.495827 
+L 618.166529 247.380954 
+Q 618.166529 255.476941 626.583978 255.476941 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #eff8f6; stroke: #2e8b83; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 566.887469 124.730141 
+Q 590.790587 151.553804 610.512979 179.693996 
+" clip-path="url(#p43dfa90586)" style="fill: none; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 609.723447 174.385829 
+L 610.512979 179.693996 
+L 605.792726 177.140722 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #64727c; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 567.515149 192.332062 
+Q 589.104437 187.900258 609.077472 183.397848 
+" clip-path="url(#p43dfa90586)" style="fill: none; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 603.867196 182.112147 
+L 609.077472 183.397848 
+L 604.922746 186.794648 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #64727c; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 566.710302 260.587876 
+Q 592.204955 224.277834 610.992155 185.820097 
+" clip-path="url(#p43dfa90586)" style="fill: none; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 606.728806 189.079523 
+L 610.992155 185.820097 
+L 611.041686 191.186432 
+z
+" clip-path="url(#p43dfa90586)" style="fill: #64727c; stroke: #64727c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #21303c" x="21.229082" y="34.200143" transform="rotate(-0 21.229082 34.200143)">What adaptive trust changes</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64727c" x="21.229082" y="56.627705" transform="rotate(-0 21.229082 56.627705)">The learned gate changes message magnitude before neighborhood aggregation.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #21303c" x="31.750894" y="122.3373" transform="rotate(-0 31.750894 122.3373)">Neighbor A</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64727c" x="133.46174" y="122.336929" transform="rotate(-0 133.46174 122.336929)">mᵢⱼ</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c76858" x="347.405243" y="122.466811" transform="rotate(-0 347.405243 122.466811)">× Tᵢⱼ</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #21303c" x="31.750894" y="191.827857" transform="rotate(-0 31.750894 191.827857)">Neighbor B</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64727c" x="133.46174" y="191.827485" transform="rotate(-0 133.46174 191.827485)">mᵢⱼ</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c76858" x="347.405243" y="191.957368" transform="rotate(-0 347.405243 191.957368)">× Tᵢⱼ</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #21303c" x="31.750894" y="261.318413" transform="rotate(-0 31.750894 261.318413)">Neighbor C</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64727c" x="133.46174" y="261.318042" transform="rotate(-0 133.46174 261.318042)">mᵢⱼ</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c76858" x="347.405243" y="261.447925" transform="rotate(-0 347.405243 261.447925)">× Tᵢⱼ</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64727c" x="172.041716" y="85.46121" transform="rotate(-0 172.041716 85.46121)">attention message</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64727c" x="449.116089" y="85.46121" transform="rotate(-0 449.116089 85.46121)">after trust scaling</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2e8b83" x="684.804669" y="136.735795" transform="rotate(-0 684.804669 136.735795)">Neighborhood</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #21303c" x="684.804669" y="179.239728" transform="rotate(-0 684.804669 179.239728)">Σⱼ Tᵢⱼmᵢⱼ</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #64727c" transform="translate(646.173701 206.504094)">degree-normalized</text>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #64727c" transform="translate(654.818935 216.346336)">then projected</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c76858" x="31.750894" y="298.655539" transform="rotate(-0 31.750894 298.655539)">Arrow lengths are conceptual only. No trust-score values were saved in these experiments; this panel does not report measurements.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p43dfa90586">
+   <rect x="7.2" y="7.2" width="771.59952" height="303.59952"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,39 +1,25 @@
-# Python virtual environments
+# Python environments and caches
 venv/
 env/
+.venv/
 tfinance_env/
 yelpchi_env/
-.venv/
-
-# Python cache
 __pycache__/
 *.py[cod]
 
-# Jupyter checkpoints
+# Notebooks and editors
 .ipynb_checkpoints/
-
-# IDE files
 .vscode/
 
-# Dataset files
-data/raw/
-data/processed/*.bin
-data/processed/*.pt
-*.mat
-
-# Temporary files
-*.log
-.DS_Store
-# Datasets and processed graph files
+# Downloaded datasets and generated graph caches
 data/raw/
 data/processed/
 notebooks/data/
+Elliptic_CGNN_ANT_CGNN/data/raw/
+*.mat
 *.bin
 *.pt
-*.mat
 
-# Python environments
-tfinance_env/
-yelpchi_env/
-.venv/
-venv/
+# Logs and OS metadata
+*.log
+.DS_Store
